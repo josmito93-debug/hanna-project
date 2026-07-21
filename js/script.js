@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Simulate loading progress
     loadTl.to(loadingBar, {
         width: "100%",
-        duration: 6,
+        duration: 2.5, // Loading time
         ease: "power2.inOut"
     })
     .to(loadingOverlay, {
@@ -41,16 +41,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" },
                 { 
                     clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", 
-                    duration: 6, 
+                    duration: 1.3, 
                     ease: "power2.inOut" 
-                }, "+=0.5" // wait half a second after video starts
+                }, "+=6" // Wait exactly 6 seconds after video starts to reveal logo
             )
             .to(verArteBtn, {
                 autoAlpha: 1,
                 y: 0,
                 duration: 1,
                 ease: "power2.out"
-            }, "-=1.0"); // Start button animation before logo finishes
+            }, "-=0.3"); // Show button right after logo finishes
     });
 
     // Button Click Interaction -> Go to Gallery
