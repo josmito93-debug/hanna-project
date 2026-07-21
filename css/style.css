@@ -37,18 +37,21 @@ body, html {
 }
 
 #loading-text {
-    color: #fff;
-    font-size: 12px;
-    letter-spacing: 6px;
-    font-weight: 300;
-    margin-left: 6px; /* offset for letter-spacing to center correctly */
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 10px;
+    font-weight: 500;
+    margin-left: 10px; /* offset for letter-spacing to center correctly */
+    margin-bottom: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
 }
 
 #loading-bar {
     width: 0%;
-    height: 1px;
+    height: 2px;
     background-color: #ffffff;
-    max-width: 200px;
+    max-width: 250px;
 }
 
 #intro-video-container {
