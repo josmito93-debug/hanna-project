@@ -65,6 +65,14 @@ document.addEventListener("DOMContentLoaded", () => {
             ease: "power2.inOut"
         });
 
+        // Animate the logo to the top center!
+        transitionTl.to(document.getElementById('persistent-logo'), {
+            top: "8%",
+            scale: 0.35,
+            duration: 1,
+            ease: "power2.inOut"
+        }, "<"); // The "<" makes it start at the same time as the fade out
+
         // Play main video and fade in Gallery
         transitionTl.call(() => {
             mainVideo.play().catch(e => console.log("Video autoplay prevented:", e));

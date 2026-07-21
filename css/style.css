@@ -87,12 +87,18 @@ section {
 /* Intro Section */
 #intro-section {
     z-index: 10;
+    padding-top: 150px; /* Push the button down to make room for the persistent logo */
 }
 
-.logo-container {
+#persistent-logo {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 80%;
     max-width: 400px;
-    margin-bottom: 60px;
+    z-index: 50;
+    pointer-events: none; /* Allows clicks to pass through the logo if needed */
 }
 
 #logo-wrapper svg {
