@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" },
                 { 
                     clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", 
-                    duration: 2.5, 
+                    duration: 1.5, 
                     ease: "power2.inOut" 
                 }, "+=0.5" // wait half a second after video starts
             )
