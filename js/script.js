@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", 
                     duration: 1.3, 
                     ease: "power2.inOut" 
-                }, "+=6" // Wait exactly 6 seconds after video starts to reveal logo
+                }, "+=4" // Wait exactly 4 seconds after video starts to reveal logo
             )
             .to(verArteBtn, {
                 autoAlpha: 1,
