@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Prepare elements
     const loaderContainer = document.getElementById('loader-container');
-    const loaderBar = document.getElementById('loader-bar');
+    const loaderVideo = document.getElementById('loader-video');
     
     const introSection = document.getElementById('intro-section');
     const logoWrapper = document.getElementById('logo-wrapper');
@@ -14,41 +14,62 @@ document.addEventListener("DOMContentLoaded", () => {
     // Make intro section visible (but elements inside are handled by GSAP)
     gsap.set(introSection, { autoAlpha: 1 });
 
-    // GSAP Timeline
-    const tl = gsap.timeline();
+    // GSAP Timeline for intro
+    const tl = gsap.timeline({ paused: true });
 
-    // 2. Loading Animation (0 to 2 seconds)
-    tl.to(loaderBar, {
-        width: "100%",
-        duration: 2,
+    // Transition out of loader
+    tl.to(loaderContainer, {
+        autoAlpha: 0,
+        duration: 0.8,
         ease: "power2.inOut"
     })
-    .to(loaderContainer, {
-        autoAlpha: 0,
-        duration: 0.5,
-        ease: "power1.inOut"
-    }, "+=0.1");
-
-    // 3. Logo Animation (Revealing left to right like a signature)
-    // We use clip-path polygon to reveal the SVG
-    tl.fromTo(logoWrapper.querySelector('svg'), 
+    // Logo Animation (Revealing left to right like a signature)
+    .fromTo(logoWrapper.querySelector('svg'), 
         { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" },
         { 
             clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", 
             duration: 2.5, 
             ease: "power2.inOut" 
-        }
-    );
-
-    // 4. Show "VER ARTE" button with glass effect
-    tl.to(verArteBtn, {
+        }, "-=0.2"
+    )
+    // Show "VER ARTE" button with glass effect
+    .to(verArteBtn, {
         autoAlpha: 1,
         y: 0,
         duration: 1,
         ease: "back.out(1.7)"
-    }, "+=0.2"); // slight pause after signature finishes
+    }, "+=0.2");
 
-    // 5. Button Click Interaction -> Go to Gallery
+    // Play intro timeline when the video loader ends
+    if (loaderVideo) {
+        // Fallback in case 'ended' doesn't fire due to autoplay policies
+        let isStarted = false;
+        
+        loaderVideo.play().catch(() => {
+            // If autoplay fails, just skip loader
+            tl.play();
+            isStarted = true;
+        });
+
+        loaderVideo.addEventListener('ended', () => {
+            if (!isStarted) {
+                isStarted = true;
+                tl.play();
+            }
+        });
+
+        // Failsafe: if video is 5 seconds long, start anyway after 5.5s
+        setTimeout(() => {
+            if (!isStarted) {
+                isStarted = true;
+                tl.play();
+            }
+        }, 5500);
+    } else {
+        tl.play();
+    }
+
+    // Button Click Interaction -> Go to Gallery
     verArteBtn.addEventListener('click', () => {
         const transitionTl = gsap.timeline();
 
