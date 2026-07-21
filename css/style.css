@@ -28,6 +28,22 @@ body, html {
     z-index: 2000;
 }
 
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+#loading-text {
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-weight: 300;
+    margin-left: 6px; /* offset for letter-spacing to center correctly */
+}
+
 #loading-bar {
     width: 0%;
     height: 1px;

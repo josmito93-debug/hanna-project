@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Simulate loading progress
     loadTl.to(loadingBar, {
         width: "100%",
-        duration: 1.5,
+        duration: 6,
         ease: "power2.inOut"
     })
     .to(loadingOverlay, {
