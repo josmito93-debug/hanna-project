@@ -16,9 +16,52 @@
         </div>
     </div>
 
-    <!-- Intro Video Background -->
+    <!-- Background Intro Video -->
     <div id="intro-video-container">
-        <video id="intro-video" src="videoloader.mp4" playsinline muted></video>
+        <video id="intro-video" src="videoloader.mp4" autoplay muted playsinline webkit-playsinline preload="auto"></video>
+    </div>
+
+    <!-- Ultra-Modern Mobile Hamburger Trigger Button -->
+    <button id="mobile-hamburger" class="mobile-hamburger-btn" aria-label="Menu">
+        <div class="hamburger-box">
+            <span class="hamburger-line line-1"></span>
+            <span class="hamburger-line line-2"></span>
+        </div>
+    </button>
+
+    <!-- Innovative Mobile Nav Overlay -->
+    <div id="mobile-nav-overlay">
+        <div class="nav-overlay-content">
+            <div class="mobile-nav-header">
+                <span class="nav-subtitle">MAIN MENU</span>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="#" id="mobile-nav-new-collection" class="mobile-nav-link green-link">
+                    <span class="link-num">01</span>
+                    <span class="link-title">VIEW NEW COLLECTION</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" id="mobile-nav-collection" class="mobile-nav-link">
+                    <span class="link-num">02</span>
+                    <span class="link-title">VIEW FULL COLLECTION</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" id="mobile-nav-about" class="mobile-nav-link">
+                    <span class="link-num">03</span>
+                    <span class="link-title">ABOUT ME</span>
+                    <span class="link-arrow">→</span>
+                </a>
+                <a href="#" id="mobile-nav-immersive" class="mobile-nav-link">
+                    <span class="link-num">04</span>
+                    <span class="link-title">LOLITA'S EXPERIENCE</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </nav>
+            <div class="mobile-nav-footer">
+                <span class="artist-brand">HANAN MAHMUD</span>
+                <span class="brand-tag">ARTWORKS & DIGITAL ART</span>
+            </div>
+        </div>
     </div>
 
     <!-- Persistent Logo -->
@@ -42,26 +85,147 @@
             </div>
         </div>
 
-    <!-- Intro Section (Button) -->
+    <!-- Intro Section (Buttons) -->
     <section id="intro-section">
-        <button id="ver-arte-btn" class="glass-btn liquid">
-            <span class="btn-text">VER ARTE</span>
-            <div class="liquid-bg"></div>
-        </button>
+        <div id="intro-buttons">
+            <div class="intro-buttons-row top-row">
+                <button id="about-btn" class="glass-btn">
+                    <span class="btn-blur-shimmer"></span>
+                    <span class="btn-text">ABOUT ME</span>
+                    <span class="btn-line"></span>
+                </button>
+                <button id="collection-btn" class="glass-btn">
+                    <span class="btn-blur-shimmer"></span>
+                    <span class="btn-text">VIEW FULL COLLECTION</span>
+                    <span class="btn-line"></span>
+                </button>
+            </div>
+            <div class="intro-buttons-row middle-row">
+                <button id="nueva-coleccion-btn" class="glass-btn green-glow-btn">
+                    <span class="btn-blur-shimmer"></span>
+                    <span class="btn-text">VIEW NEW COLLECTION</span>
+                    <span class="btn-line"></span>
+                </button>
+            </div>
+            <div class="intro-buttons-row bottom-row">
+                <button id="ver-arte-btn" class="glass-btn glow-btn">
+                    <span class="btn-blur-shimmer"></span>
+                    <span class="btn-text">LOLITA'S EXPERIENCE</span>
+                    <span class="btn-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Home Footer -->
+        <footer id="home-floating-footer">
+            <span>ALL RIGHTS RESERVED HANAN DOLORES MAHMUD CAMACARO</span>
+        </footer>
     </section>
 
-    <!-- Gallery Section -->
+    <!-- About Hanna Section (Full Page White Minimalist) -->
+    <section id="about-section">
+        <button id="close-about-btn" class="close-collection-btn" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>BACK</span>
+        </button>
+
+        <div class="about-container">
+            <!-- Hero Lightbox Gallery -->
+            <div class="about-hero-lightbox">
+                <div class="lightbox-stage">
+                    <button class="lightbox-arrow prev" id="prev-about-img" aria-label="Previous">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <div class="lightbox-image-box">
+                        <img id="about-hero-img" src="aboutme/PHOTO-2026-08-31-17-37-57.jpg" alt="Hanan Mahmud Portrait">
+                    </div>
+                    <button class="lightbox-arrow next" id="next-about-img" aria-label="Next">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+                <div class="about-thumbnails" id="about-thumbnails">
+                    <img class="thumb active" src="aboutme/PHOTO-2026-08-31-17-37-57.jpg" data-index="0" alt="Thumb 1">
+                    <img class="thumb" src="aboutme/PHOTO-2026-08-31-17-37-58.jpg" data-index="1" alt="Thumb 2">
+                    <img class="thumb" src="aboutme/PHOTO-2026-08-31-17-37-57 2.jpg" data-index="2" alt="Thumb 3">
+                    <img class="thumb" src="aboutme/PHOTO-2026-08-31-17-37-57 3.jpg" data-index="3" alt="Thumb 4">
+                </div>
+            </div>
+
+            <!-- Biography Text Container -->
+            <div class="about-bio-container">
+                <h2 class="about-title">HANAN DOLORES MAHMUD CAMACARO</h2>
+                <p class="about-subtitle">Visual Artist / New York City</p>
+                <div class="about-divider"></div>
+                <div class="about-bio-text">
+                    <p>Hanan Dolores Mahmud Camacaro is a Venezuelan-born, self-taught artist based in New York City. Art has been part of her life for as long as she can remember. She grew up drawing and creating, but as life took her in different directions, she stepped away from art for several years.</p>
+                    <p>After moving to New York, the energy and creativity of the city inspired her to reconnect with her artistic side and begin painting again.</p>
+                    <p>Working primarily with acrylics, Hanan draws inspiration from surrealism, human emotions, duality, and the female figure. Her work combines femininity, sensuality, symbolism, and imagination, exploring the contrasts and emotions that shape the human experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Videos) -->
     <section id="gallery-section">
+        <button id="close-gallery-btn" class="close-collection-btn dark-btn" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>BACK</span>
+        </button>
+
         <div class="video-container">
-            <video id="main-video" src="hanna%20cuadro.mp4" playsinline muted loop></video>
+            <video id="main-video-a" class="gallery-video active" src="cuadros/56afda86-d2be-4d52-a5a1-974e7ebd49f7-2026-07-23.mp4" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
+            <video id="main-video-b" class="gallery-video" muted playsinline webkit-playsinline loop preload="auto"></video>
         </div>
         
         <div class="controls glass-panel">
-            <button class="nav-btn glass-btn" id="prev-btn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <button class="nav-btn" id="prev-btn" aria-label="Previous">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <button class="nav-btn glass-btn" id="next-btn">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <div id="gallery-counter">01 / 10</div>
+            <button class="nav-btn" id="next-btn" aria-label="Next">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Full Static Collection Section (White Minimalist Carousel) -->
+    <section id="collection-section">
+        <button id="close-collection-btn" class="close-collection-btn" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>BACK</span>
+        </button>
+
+        <div class="collection-container">
+            <div class="collection-artwork-box">
+                <img id="collection-image" src="" alt="Collection Artwork">
+            </div>
+
+            <div class="collection-info-box">
+                <h3 id="collection-title">Artwork 01</h3>
+                <p id="collection-desc">Artwork description</p>
+                <div class="collection-price-wrapper" id="collection-price-box">
+                    <span id="collection-price" class="collection-price">300$</span>
+                    <span id="collection-tag" class="collection-print-tag">print</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="collection-controls">
+            <button class="nav-btn collection-nav-btn" id="prev-collection-btn" aria-label="Previous">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div id="collection-counter">01 / 12</div>
+            <button class="nav-btn collection-nav-btn" id="next-collection-btn" aria-label="Next">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
         </div>
     </section>
