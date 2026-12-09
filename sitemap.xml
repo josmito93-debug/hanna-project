@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.hananmahmud.art/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/exhibitions/hanan-mahmud-beyond-the-ego-solo.jpg</image:loc>
+      <image:title>Hanan Mahmud — Contemporary Surrealist Visual Artist in New York City</image:title>
+      <image:caption>Visual artist Hanan Mahmud (Hanan Dolores Mahmud Camacaro) standing beside her original acrylic painting Beyond the Ego at The Collectors' Gala at Fandi Mata in Brooklyn, New York.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/exhibitions/ovono-collectors-gala-press-feature.jpg</image:loc>
+      <image:title>OVONO Agency New York Press Feature — Hanan Mahmud Artwork Acquired at The Collectors' Gala</image:title>
+      <image:caption>Official OVONO Agency New York announcement celebrating the collector acquisition of Hanan Mahmud's Beyond the Ego curated by Katrina Chiovon in support of CSOAF.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/exhibitions/hanan-mahmud-collectors-gala-group.jpg</image:loc>
+      <image:title>Hanan Mahmud Celebrating Collector Acquisition at Fandi Mata Brooklyn</image:title>
+      <image:caption>Artist Hanan Mahmud alongside curator Katrina Chiovon, esteemed collectors, and co-hosts at The Collectors' Gala in Williamsburg, Brooklyn.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/exhibitions/beyond-the-ego-painting.jpg</image:loc>
+      <image:title>Beyond the Ego — Original Surrealist Acrylic Painting by Hanan Mahmud</image:title>
+      <image:caption>Beyond the Ego by Venezuelan-born NYC contemporary artist Hanan Mahmud, acquired by private collectors at The Collectors' Gala.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/nueva%20coleccion/champion-of-light.jpg</image:loc>
+      <image:title>Champion of Light — Acrylic Painting by Hanan Mahmud</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/nueva%20coleccion/cosmic-duality.jpg</image:loc>
+      <image:title>Cosmic Duality — Surrealist Painting by Hanan Mahmud</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hananmahmud.art/aboutme/PHOTO-2026-08-31-17-37-57.jpg</image:loc>
+      <image:title>Hanan Dolores Mahmud Camacaro (Hanan Mahmud) — Artist Portrait NYC</image:title>
+    </image:image>
+  </url>
+</urlset>

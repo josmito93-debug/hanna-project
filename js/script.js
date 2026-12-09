@@ -383,6 +383,114 @@ document.addEventListener("DOMContentLoaded", () => {
         }, "-=0.4");
     });
 
+    // EXHIBITIONS & MILESTONES Press Lightbox Gallery (5 Gala Photos)
+    const galaHeroImg = document.getElementById('gala-hero-img');
+    const galaHeroCaption = document.getElementById('gala-hero-caption');
+    const prevGalaImg = document.getElementById('prev-gala-img');
+    const nextGalaImg = document.getElementById('next-gala-img');
+    const galaThumbs = document.querySelectorAll('#gala-thumbnails .press-thumb');
+
+    const galaPressPhotos = [
+        {
+            src: "exhibitions/hanan-mahmud-beyond-the-ego-solo.jpg",
+            alt: "Visual artist Hanan Mahmud standing beside her original painting Beyond the Ego at The Collectors' Gala at Fandi Mata Brooklyn",
+            caption: "01 / 05 — Artist Hanan Mahmud beside her exhibited original acrylic painting \"Beyond the Ego\" at Fandi Mata, Williamsburg, Brooklyn."
+        },
+        {
+            src: "exhibitions/ovono-collectors-gala-press-feature.jpg",
+            alt: "Official OVONO Agency New York Press Announcement for Hanan Mahmud artwork acquisition",
+            caption: "02 / 05 — Official OVONO Agency New York press feature announcing the collector acquisition of Hanan Mahmud's \"Beyond the Ego\" alongside curator Katrina Chiovon."
+        },
+        {
+            src: "exhibitions/hanan-mahmud-collectors-gala-group.jpg",
+            alt: "Hanan Mahmud celebrating artwork acquisition alongside curator Katrina Chiovon and esteemed collectors",
+            caption: "03 / 05 — Hanan Mahmud celebrating the acquisition of \"Beyond the Ego\" with curator Katrina Chiovon, acquiring collectors, and co-hosts at The Collectors' Gala (11.11)."
+        },
+        {
+            src: "exhibitions/hanan-mahmud-gala-curators-collectors.jpg",
+            alt: "Editorial group portrait at The Collectors' Gala at Fandi Mata Brooklyn",
+            caption: "04 / 05 — Curatorial and collector celebration portrait at Fandi Mata in Williamsburg, Brooklyn, benefiting arts education non-profit CSOAF."
+        },
+        {
+            src: "exhibitions/beyond-the-ego-painting.jpg",
+            alt: "Beyond the Ego original mixed-media acrylic painting by Hanan Mahmud",
+            caption: "05 / 05 — High-resolution canvas detail of \"Beyond the Ego\" (Acrylic & Mixed Media on Canvas) by Hanan Mahmud — Original Acquired."
+        }
+    ];
+    let currentGalaPhotoIndex = 0;
+
+    function updateGalaHeroPhoto(index) {
+        if (!galaHeroImg) return;
+        currentGalaPhotoIndex = index;
+        const item = galaPressPhotos[currentGalaPhotoIndex];
+        gsap.to(galaHeroImg, {
+            opacity: 0,
+            duration: 0.22,
+            ease: "power2.in",
+            onComplete: () => {
+                galaHeroImg.src = item.src;
+                galaHeroImg.alt = item.alt;
+                if (galaHeroCaption) galaHeroCaption.textContent = item.caption;
+                gsap.to(galaHeroImg, {
+                    opacity: 1,
+                    duration: 0.32,
+                    ease: "power2.out"
+                });
+            }
+        });
+
+        galaThumbs.forEach((thumb, i) => {
+            if (i === currentGalaPhotoIndex) {
+                thumb.classList.add('active');
+            } else {
+                thumb.classList.remove('active');
+            }
+        });
+    }
+
+    if (prevGalaImg) {
+        prevGalaImg.addEventListener('click', () => {
+            const prevIdx = (currentGalaPhotoIndex - 1 + galaPressPhotos.length) % galaPressPhotos.length;
+            updateGalaHeroPhoto(prevIdx);
+        });
+    }
+
+    if (nextGalaImg) {
+        nextGalaImg.addEventListener('click', () => {
+            const nextIdx = (currentGalaPhotoIndex + 1) % galaPressPhotos.length;
+            updateGalaHeroPhoto(nextIdx);
+        });
+    }
+
+    if (galaHeroImg) {
+        galaHeroImg.addEventListener('click', () => {
+            const nextIdx = (currentGalaPhotoIndex + 1) % galaPressPhotos.length;
+            updateGalaHeroPhoto(nextIdx);
+        });
+
+        let galaTouchStartX = 0;
+        galaHeroImg.addEventListener('touchstart', (e) => {
+            galaTouchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        galaHeroImg.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - galaTouchStartX;
+            if (diff < -40) {
+                updateGalaHeroPhoto((currentGalaPhotoIndex + 1) % galaPressPhotos.length);
+            } else if (diff > 40) {
+                updateGalaHeroPhoto((currentGalaPhotoIndex - 1 + galaPressPhotos.length) % galaPressPhotos.length);
+            }
+        }, { passive: true });
+    }
+
+    galaThumbs.forEach(thumb => {
+        thumb.addEventListener('click', (e) => {
+            const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
+            if (!isNaN(idx)) {
+                updateGalaHeroPhoto(idx);
+            }
+        });
+    });
+
     // EXHIBITIONS & MILESTONES Click Interaction -> Go to Full Page White Section
     if (exhibitionsBtn) {
         exhibitionsBtn.addEventListener('click', () => {
