@@ -252,19 +252,95 @@ section {
 /* Floating Home Footer */
 #home-floating-footer {
     position: absolute;
-    bottom: 24px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 40;
-    pointer-events: none;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     text-align: center;
     width: 90%;
     max-width: 650px;
     opacity: 0; /* Animated via GSAP */
 }
 
-#home-floating-footer span {
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    text-decoration: none;
     font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+
+.instagram-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(225, 48, 108, 0.45);
+    color: #ffffff;
+}
+
+.instagram-link svg {
+    stroke: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.instagram-link:hover svg {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.mobile-ig-link {
+    margin-bottom: 8px;
+    padding: 6px 14px;
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.about-instagram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.about-instagram-btn:hover {
+    background: #252525;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(225, 48, 108, 0.35);
+    color: #ffffff;
+}
+
+.about-instagram-btn svg {
+    stroke: #ffffff;
+}
+
+.copyright-text {
+    font-size: 10.5px;
     font-weight: 300;
     letter-spacing: 3.5px;
     color: rgba(255, 255, 255, 0.6);
