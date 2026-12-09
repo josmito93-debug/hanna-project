@@ -13,6 +13,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const aboutBtn = document.getElementById('about-btn');
     const collectionBtn = document.getElementById('collection-btn');
     const nuevaColeccionBtn = document.getElementById('nueva-coleccion-btn');
+    const exhibitionsBtn = document.getElementById('exhibitions-btn');
+
+    // Exhibitions & Milestones Elements
+    const exhibitionsSection = document.getElementById('exhibitions-section');
+    const closeExhibitionsBtn = document.getElementById('close-exhibitions-btn');
 
     const gallerySection = document.getElementById('gallery-section');
     let videoA = document.getElementById('main-video-a');
@@ -39,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mobileHamburger = document.getElementById('mobile-hamburger');
     const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
     const mobileNavNewCollection = document.getElementById('mobile-nav-new-collection');
+    const mobileNavExhibitions = document.getElementById('mobile-nav-exhibitions');
     const mobileNavImmersive = document.getElementById('mobile-nav-immersive');
     const mobileNavCollection = document.getElementById('mobile-nav-collection');
     const mobileNavAbout = document.getElementById('mobile-nav-about');
@@ -175,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ease: "power2.inOut" 
                         }, "+=0.1"
                     )
-                    .to([aboutBtn, collectionBtn, nuevaColeccionBtn, verArteBtn, '#home-floating-footer'], {
+                    .to([aboutBtn, collectionBtn, nuevaColeccionBtn, exhibitionsBtn, verArteBtn, '#home-floating-footer'], {
                         autoAlpha: 1,
                         y: 0,
                         duration: 0.8,
@@ -377,6 +383,71 @@ document.addEventListener("DOMContentLoaded", () => {
         }, "-=0.4");
     });
 
+    // EXHIBITIONS & MILESTONES Click Interaction -> Go to Full Page White Section
+    if (exhibitionsBtn) {
+        exhibitionsBtn.addEventListener('click', () => {
+            const transitionTl = gsap.timeline();
+
+            // Fade out Intro Section
+            transitionTl.to(introSection, {
+                autoAlpha: 0,
+                duration: 0.6,
+                ease: "power2.inOut"
+            });
+
+            // Animate persistent logo to top center AND apply INVERT filter (black logo)
+            transitionTl.to(persistentLogo, {
+                top: "7%",
+                scale: 0.32,
+                duration: 0.8,
+                ease: "power2.inOut",
+                onStart: () => {
+                    persistentLogo.classList.add('invert-logo');
+                    if (mobileHamburger) mobileHamburger.classList.add('invert');
+                }
+            }, "<");
+
+            // Fade in White Exhibitions Section
+            transitionTl.to(exhibitionsSection, {
+                autoAlpha: 1,
+                duration: 0.8,
+                ease: "power2.inOut"
+            }, "-=0.3");
+        });
+    }
+
+    if (closeExhibitionsBtn) {
+        closeExhibitionsBtn.addEventListener('click', () => {
+            const transitionTl = gsap.timeline();
+
+            // Fade out Exhibitions Section
+            transitionTl.to(exhibitionsSection, {
+                autoAlpha: 0,
+                duration: 0.6,
+                ease: "power2.inOut"
+            });
+
+            // Return persistent logo to middle AND remove INVERT filter (white logo)
+            transitionTl.to(persistentLogo, {
+                top: "45%",
+                scale: 1,
+                duration: 0.8,
+                ease: "power2.inOut",
+                onStart: () => {
+                    persistentLogo.classList.remove('invert-logo');
+                    if (mobileHamburger) mobileHamburger.classList.remove('invert');
+                }
+            }, "<");
+
+            // Fade in Intro Section
+            transitionTl.to(introSection, {
+                autoAlpha: 1,
+                duration: 0.8,
+                ease: "power2.inOut"
+            }, "-=0.4");
+        });
+    }
+
     // Ver Arte Click Interaction -> Go to Video Gallery
     verArteBtn.addEventListener('click', () => {
         const transitionTl = gsap.timeline();
@@ -572,6 +643,14 @@ document.addEventListener("DOMContentLoaded", () => {
             activeCollectionList = newCollectionArtworks;
             currentCollectionIndex = 0;
             openCollectionSection();
+        });
+    }
+
+    if (mobileNavExhibitions) {
+        mobileNavExhibitions.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleMobileMenu(true);
+            if (exhibitionsBtn) exhibitionsBtn.click();
         });
     }
 
