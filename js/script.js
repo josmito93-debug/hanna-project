@@ -719,6 +719,59 @@ document.addEventListener("DOMContentLoaded", () => {
         goToCollectionSlide(prevIndex);
     });
 
+    // Clicking image or artwork box advances to next slide
+    if (collectionImage) {
+        collectionImage.style.cursor = 'pointer';
+        collectionImage.addEventListener('click', () => {
+            const nextIndex = (currentCollectionIndex + 1) % activeCollectionList.length;
+            goToCollectionSlide(nextIndex);
+        });
+    }
+
+    const collectionArtworkBox = document.querySelector('.collection-artwork-box');
+    if (collectionArtworkBox) {
+        collectionArtworkBox.style.cursor = 'pointer';
+    }
+
+    // Touch Swipe gestures for Collection Section
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    if (collectionSection) {
+        collectionSection.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        collectionSection.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diffX = touchEndX - touchStartX;
+            if (diffX < -40) {
+                // Swipe left -> Next slide
+                const nextIndex = (currentCollectionIndex + 1) % activeCollectionList.length;
+                goToCollectionSlide(nextIndex);
+            } else if (diffX > 40) {
+                // Swipe right -> Prev slide
+                const prevIndex = (currentCollectionIndex - 1 + activeCollectionList.length) % activeCollectionList.length;
+                goToCollectionSlide(prevIndex);
+            }
+        }, { passive: true });
+    }
+
+    // Keyboard Arrow navigation (Left / Right / Escape)
+    document.addEventListener('keydown', (e) => {
+        if (collectionSection && window.getComputedStyle(collectionSection).visibility === 'visible') {
+            if (e.key === 'ArrowRight') {
+                const nextIndex = (currentCollectionIndex + 1) % activeCollectionList.length;
+                goToCollectionSlide(nextIndex);
+            } else if (e.key === 'ArrowLeft') {
+                const prevIndex = (currentCollectionIndex - 1 + activeCollectionList.length) % activeCollectionList.length;
+                goToCollectionSlide(prevIndex);
+            } else if (e.key === 'Escape') {
+                if (closeCollectionBtn) closeCollectionBtn.click();
+            }
+        }
+    });
+
     // Gallery Video Navigation Logic
     function updateCounter() {
         const currentStr = String(currentIndex + 1).padStart(2, '0');
